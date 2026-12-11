@@ -382,9 +382,11 @@
         <li>Integração com a central telefónica existente</li>
       </ul>
     </div>
-    <form class="form" id="form" name="piloto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="piloto">
-      <p class="hp"><label>Não preencher <input name="bot-field" id="f-bot"></label></p>
+    <form class="form" id="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="dbe42e77-ef27-4c09-94d6-80ddab0794a1">
+      <input type="hidden" name="subject" value="Novo pedido de demonstração · TriagemAI">
+      <input type="hidden" name="from_name" value="Site TriagemAI">
+      <p class="hp"><label>Não preencher <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off"></label></p>
       <label for="f-nome">Nome</label>
       <input id="f-nome" name="nome" required autocomplete="name">
       <label for="f-org">Organização</label>

@@ -291,12 +291,15 @@ form.addEventListener('submit', async e => {
   msg.className = 'fmsg';
   msg.textContent = 'A enviar…';
   try {
-    const r = await fetch('/', {
+    const data = Object.fromEntries(new FormData(form));
+    data.replyto = data.email;
+    const r = await fetch('https://api.web3forms.com/submit', {
       method:'POST',
-      headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams(new FormData(form)).toString()
+      headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+      body:JSON.stringify(data)
     });
-    if (!r.ok) throw new Error(r.status);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.success) throw new Error(j.message || r.status);
     form.reset();
     msg.className = 'fmsg ok';
     msg.textContent = 'Obrigado! Entraremos em contacto em breve.';
