@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriagemAI — Triagem por voz com IA</title>
+<meta name="description" content="TriagemAI é um assistente de voz com inteligência artificial que atende as chamadas de linhas de saúde, recolhe os sintomas, classifica a urgência e passa o caso ao enfermeiro com um resumo pronto.">
+<meta property="og:title" content="TriagemAI — A linha da frente da triagem inteligente">
+<meta property="og:description" content="Assistente de voz com IA que faz a triagem inicial das chamadas do SNS 24: menos espera para os utentes, mais tempo para os casos urgentes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#topo" aria-label="TriagemAI, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 17h5l2.5-6 4 12 3-9 1.8 3H27" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Triagem<b>AI</b></span>
+    </a>
+    <nav class="links" id="links" aria-label="Secções">
+      <a href="#como">Como funciona</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#equipa">Equipa</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn sm" href="#contacto">Pedir demonstração</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero band" id="topo">
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <p class="tag">Assistente de voz com IA para linhas de saúde</p>
+      <h1>A linha da frente da triagem inteligente</h1>
+      <p class="lead">O TriagemAI atende as chamadas do SNS 24 antes do operador. Recolhe os sintomas, classifica a urgência segundo os protocolos clínicos, resolve os pedidos não clínicos e passa os restantes casos ao enfermeiro com um resumo pronto.</p>
+      <div class="ctas">
+        <a class="btn light" href="#contacto">Aderir ao piloto 2027</a>
+        <a class="btn ghost" href="#como">Ver como funciona</a>
+      </div>
+      <ul class="ticks">
+        <li>Atende de imediato, 24 horas por dia</li>
+        <li>Feito para o português de Portugal</li>
+        <li>Enfermeiro sempre no circuito</li>
+      </ul>
+    </div>
+
+    <div class="console" id="demo" aria-label="Demonstração de uma chamada simulada">
+      <div class="cbar">
+        <span class="live"><i></i>Chamada em curso</span>
+        <span class="cline">Linha de saúde · simulação</span>
+        <span class="clock" id="clock">00:00</span>
+      </div>
+      <div class="scen" role="tablist" aria-label="Escolher cenário" id="scen"></div>
+      <div class="cbody">
+        <div class="talk">
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <div class="who" id="who">A ligar…</div>
+          <ol class="lines" id="lines" aria-live="polite"></ol>
+        </div>
+        <aside class="sheet">
+          <h3>Ficha de triagem</h3>
+          <dl id="fields"></dl>
+          <div class="meter" id="meter" aria-label="Nível de urgência"></div>
+          <p class="route" id="route"><span>Encaminhamento</span><b>A avaliar…</b></p>
+        </aside>
+      </div>
+      <div class="cfoot">
+        <span>Cenário fictício para demonstração. Em caso de emergência ligue 112.</span>
+        <button class="replay" id="replay" type="button">Repetir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="band" id="problema">
+  <div class="wrap">
+    <h2 class="big">Há mais chamadas do que operadores para as atender rapidamente.</h2>
+    <div class="stats">
+      <div><b>5,7 M</b><span>chamadas para o SNS 24 em 2025</span></div>
+      <div><b>15.616</b><span>chamadas por dia, em média</span></div>
+      <div><b>3.200</b><span>operadores para dar resposta</span></div>
+      <div><b>+58,9%</b><span>de procura num só ano</span></div>
+    </div>
+    <div class="pains">
+      <div><h3>Esperas longas nos picos</h3><p>No inverno e nas épocas de gripe a fila cresce. Quem liga com um caso grave espera atrás de quem só quer uma informação.</p></div>
+      <div><h3>Operadores ocupados com pedidos não clínicos</h3><p>Horários, receitas, dúvidas administrativas. Tempo de profissionais de saúde gasto em perguntas que não precisam deles.</p></div>
+      <div><h3>Custos a subir, enfermeiros a faltar</h3><p>Atender mais chamadas hoje significa contratar mais pessoas, num setor onde já há falta de profissionais.</p></div>
+    </div>
+    <p class="src">Números de 2025 sobre o SNS 24, recolhidos pela equipa no estudo de mercado.</p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="band zone" id="como">
+  <div class="wrap">
+    <h2>Do primeiro toque ao enfermeiro certo, em menos de um minuto</h2>
+    <p class="intro">O utente fala normalmente, sem menus nem teclas. A IA ouve, pergunta o que precisa de saber e decide o caminho.</p>
+    <ol class="steps">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7h5l2 7-3 2a17 17 0 0 0 8 8l2-3 7 2v5a3 3 0 0 1-3 3C17 31 9 23 9 10a3 3 0 0 1 3-3z"/></svg>
+        <h3>Atende</h3><p>Todas as chamadas são atendidas no momento, a qualquer hora, mesmo em picos de procura.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h3M12 13v14M17 8v24M22 14v12M27 10v20M32 17v6"/></svg>
+        <h3>Ouve e compreende</h3><p>Converte a voz em texto e um modelo de linguagem interpreta o pedido, em português de Portugal.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24M8 20h16M8 30h10M28 24l3 3 6-7"/></svg>
+        <h3>Classifica</h3><p>Faz as perguntas certas e classifica a urgência segundo os protocolos clínicos da base de conhecimento.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h22M21 12l8 8-8 8M33 8v24"/></svg>
+        <h3>Encaminha</h3><p>Emergências seguem de imediato, casos clínicos vão ao enfermeiro com resumo, pedidos simples ficam resolvidos.</p>
+      </li>
+    </ol>
+
+    <div class="flows">
+      <div class="flow">
+        <h3>Hoje</h3>
+        <div class="chain"><span>Espera em fila</span><span>Operador recolhe dados</span><span>Enfermeiro avalia</span></div>
+      </div>
+      <div class="flow on">
+        <h3>Com TriagemAI</h3>
+        <div class="chain"><span>Atendido de imediato</span><span>IA recolhe e classifica</span><span>Enfermeiro valida com resumo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="band" id="beneficios">
+  <div class="wrap">
+    <h2>Ganha quem gere a linha, quem atende e quem liga</h2>
+    <div class="cols3">
+      <article class="who-card">
+        <h3>SPMS e operador do centro de contacto</h3>
+        <ul>
+          <li>Mais chamadas atendidas pela mesma equipa</li>
+          <li>Aguenta os picos sem contratar mais mão de obra</li>
+          <li>Menor custo por chamada</li>
+          <li>Relatórios estatísticos de todas as chamadas</li>
+        </ul>
+      </article>
+      <article class="who-card">
+        <h3>Enfermeiros e operadores</h3>
+        <ul>
+          <li>Recebem o caso com um resumo pronto</li>
+          <li>Menos tempo perdido a recolher dados</li>
+          <li>Foco nos casos que precisam mesmo deles</li>
+          <li>Controlo final sobre cada triagem</li>
+        </ul>
+      </article>
+      <article class="who-card">
+        <h3>Utentes</h3>
+        <ul>
+          <li>Atendimento imediato, sem fila</li>
+          <li>Falam normalmente, sem menus de teclas</li>
+          <li>Mais simples para pessoas idosas</li>
+          <li>Os casos urgentes passam à frente</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO / CALCULADORA -->
+<section class="band ink" id="impacto">
+  <div class="wrap">
+    <h2>Simule o impacto na sua linha</h2>
+    <p class="intro">Ajuste os pressupostos e veja quanto tempo de operador fica livre para os casos urgentes.</p>
+    <div class="calc">
+      <form class="ctrls" id="calc" onsubmit="return false">
+        <label for="c-calls">Chamadas por dia <output id="o-calls"></output></label>
+        <input type="range" id="c-calls" min="500" max="30000" step="100" value="15600">
+        <label for="c-share">Chamadas resolvidas sem enfermeiro <output id="o-share"></output></label>
+        <input type="range" id="c-share" min="0" max="50" step="1" value="20">
+        <label for="c-dur">Duração média de uma chamada com operador <output id="o-dur"></output></label>
+        <input type="range" id="c-dur" min="3" max="20" step="0.5" value="8">
+        <label for="c-save">Minutos poupados na recolha de dados, por chamada encaminhada <output id="o-save"></output></label>
+        <input type="range" id="c-save" min="0" max="5" step="0.5" value="2">
+        <label for="c-cost">Custo por hora de operador <output id="o-cost"></output></label>
+        <input type="range" id="c-cost" min="8" max="40" step="1" value="18">
+        <button type="button" class="reset" id="c-reset">Repor valores de exemplo</button>
+      </form>
+      <div class="res">
+        <div class="kpis">
+          <div><b id="r-hours">0</b><span>horas de operador libertadas por dia</span></div>
+          <div><b id="r-shifts">0</b><span>turnos de 8 horas por dia</span></div>
+          <div><b id="r-year">0</b><span>chamadas por ano resolvidas sem enfermeiro</span></div>
+          <div><b id="r-eur">0</b><span>poupança estimada por ano</span></div>
+        </div>
+        <div class="bars">
+          <p>Minutos de operador por dia</p>
+          <div class="bar"><span>Hoje</span><div><i id="b-now"></i></div><em id="t-now"></em></div>
+          <div class="bar on"><span>Com TriagemAI</span><div><i id="b-ai"></i></div><em id="t-ai"></em></div>
+        </div>
+        <p class="note">As 15.600 chamadas por dia vêm dos dados do SNS 24 em 2025 e os 20% são o objetivo da equipa para 2029. Duração, minutos poupados e custo por hora são valores de exemplo, não dados oficiais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section class="band" id="comparar">
+  <div class="wrap">
+    <h2>Porque não apenas mais operadores, ou um menu de teclas?</h2>
+    <div class="scroll tbl">
+      <table>
+        <thead><tr><th></th><th>Mais operadores</th><th>Menu de teclas</th><th class="hl">TriagemAI</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="band zone" id="seguranca">
+  <div class="wrap safe">
+    <div>
+      <h2>Na saúde, um erro de triagem pode pôr vidas em risco. Por isso o enfermeiro tem sempre a última palavra.</h2>
+      <p class="intro">A segurança clínica é o primeiro fator crítico de sucesso do TriagemAI, e está desenhada em cada passo.</p>
+    </div>
+    <div class="safegrid">
+      <div><h3>Enfermeiro no circuito</h3><p>A IA propõe, o profissional valida. O operador faz o controlo da triagem, o que reduz o risco clínico.</p></div>
+      <div><h3>Sinais de alarme primeiro</h3><p>Perante sinais de gravidade a IA não continua o questionário: encaminha de imediato.</p></div>
+      <div><h3>Protocolos validados</h3><p>Os protocolos de triagem são transformados em regras e validados por um enfermeiro consultor.</p></div>
+      <div><h3>Proteção de dados</h3><p>Acesso aos dados do utente apenas dentro das leis de proteção de dados, com acesso restrito e acordos de confidencialidade.</p></div>
+      <div><h3>Melhoria contínua supervisionada</h3><p>As chamadas ajudam a treinar versões futuras, que só entram em produção depois de validadas por profissionais de saúde.</p></div>
+      <div><h3>Certificação</h3><p>Certificação prevista até agosto de 2028, antes da entrada no SNS 24.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA -->
+<section class="band" id="plataforma">
+  <div class="wrap">
+    <h2>Uma IA, muitas linhas: troca-se a base de conhecimento, não a IA</h2>
+    <p class="intro">A inteligência da IA está separada da base de conhecimento. Para servir outra linha basta trocar a base e as regras, sem desenvolver uma IA nova.</p>
+    <div class="plat">
+      <div class="core">
+        <div class="engine">
+          <h3>Motor de voz TriagemAI</h3>
+          <p>Voz para texto · compreensão · decisão · resposta</p>
+        </div>
+        <div class="plug" aria-hidden="true"></div>
+        <div class="kb" id="kb">
+          <h3 id="kb-title"></h3>
+          <p id="kb-desc"></p>
+          <p class="ask" id="kb-ask"></p>
+          <dl>
+            <div><dt>Clientes</dt><dd id="kb-who"></dd></div>
+            <div><dt>Problema</dt><dd id="kb-pain"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="sectors" role="tablist" aria-label="Setores" id="sectors"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="band ink" id="roadmap">
+  <div class="wrap">
+    <h2>O caminho até ao SNS 24, e para lá dele</h2>
+    <ol class="road" id="road"></ol>
+    <p class="intro small">Estratégia de diferenciação: entrar com um serviço seguro e competente cria confiança no mercado e torna mais difícil à concorrência futura retirar clientes.</p>
+  </div>
+</section>
+
+<!-- MISSÃO -->
+<section class="band" id="sobre">
+  <div class="wrap mvv">
+    <div class="mission">
+      <h2>Garantir que cada pessoa que liga para uma linha de saúde é atendida de imediato e encaminhada para o cuidado certo.</h2>
+      <p>É a nossa missão: libertar os profissionais de saúde para os casos que precisam deles. A visão é ser, até 2032, uma plataforma de referência na triagem dos serviços de saúde pública.</p>
+    </div>
+    <ul class="values">
+      <li><b>Segurança do utente</b>Primeiro está sempre quem liga.</li>
+      <li><b>Confidencialidade</b>Proteção de dados em cada chamada.</li>
+      <li><b>Acessibilidade</b>Basta falar, a qualquer hora.</li>
+      <li><b>Melhoria constante</b>Cada versão validada por profissionais.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EQUIPA -->
+<section class="band zone" id="equipa">
+  <div class="wrap">
+    <h2>A equipa</h2>
+    <p class="intro">Engenheiros de Eletrónica Industrial e Computadores, com especialização em Eletrónica de Potência e Energia, Instrumentação e Microssistemas, Controlo, Automação e Robótica, e Sistemas Embebidos. Para a parte clínica, legal e de operação contamos com um enfermeiro consultor, consultoria legal e o operador do centro de contacto.</p>
+    <ul class="team" id="team"></ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <div class="wrap faqwrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faqs" id="faqs"></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="band cta" id="contacto">
+  <div class="wrap ctagrid">
+    <div>
+      <h2>Vamos pôr a sua linha a atender no primeiro toque</h2>
+      <p>Estamos a formar o programa piloto de 2027 com seguradoras e hospitais privados, e a preparar a entrada no SNS 24 em parceria com o operador do centro de contacto. Fale connosco.</p>
+      <ul class="ticks">
+        <li>Demonstração com cenários da sua linha</li>
+        <li>Protocolos e marca próprios de cada cliente</li>
+        <li>Integração com a central telefónica existente</li>
+      </ul>
+    </div>
+    <form class="form" id="form" name="piloto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="piloto">
+      <p class="hp"><label>Não preencher <input name="bot-field" id="f-bot"></label></p>
+      <label for="f-nome">Nome</label>
+      <input id="f-nome" name="nome" required autocomplete="name">
+      <label for="f-org">Organização</label>
+      <input id="f-org" name="organizacao" required autocomplete="organization">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" required autocomplete="email">
+      <label for="f-tipo">Tipo de entidade</label>
+      <select id="f-tipo" name="tipo">
+        <option>Serviço público de saúde</option>
+        <option>Operador de centro de contacto</option>
+        <option>Seguradora</option>
+        <option>Hospital ou clínica privada</option>
+        <option>Clínica veterinária</option>
+        <option>Outro setor</option>
+      </select>
+      <label for="f-msg">Mensagem</label>
+      <textarea id="f-msg" name="mensagem" rows="4" placeholder="Quantas chamadas recebe por dia? O que gostaria de testar?"></textarea>
+      <button class="btn" type="submit" id="f-send">Pedir demonstração</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot band">
+  <div class="wrap footin">
+    <a class="logo" href="#topo" aria-label="TriagemAI, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 17h5l2.5-6 4 12 3-9 1.8 3H27" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Triagem<b>AI</b></span>
+    </a>
+    <p>A linha da frente da triagem inteligente.</p>
+    <p class="fine">O TriagemAI é um conceito de produto desenvolvido no âmbito da unidade curricular de Empreendedorismo. Não tem qualquer afiliação ao SNS 24 nem à SPMS. Este site não presta aconselhamento médico: em caso de emergência ligue 112.</p>
+    <p class="fine">© <span id="yr">2026</span> TriagemAI</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
