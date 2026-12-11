@@ -305,7 +305,7 @@ form.addEventListener('submit', async e => {
     msg.textContent = 'Obrigado! Entraremos em contacto em breve.';
   } catch (err) {
     msg.className = 'fmsg err';
-    msg.textContent = 'Não foi possível enviar agora. Tente de novo dentro de momentos.';
+    msg.textContent = 'Não foi possível enviar agora (' + (err.message || 'erro de rede') + '). Tente de novo ou escreva-nos diretamente.';
   } finally {
     send.disabled = false;
   }
