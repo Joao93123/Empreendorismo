@@ -23,25 +23,25 @@ const LEVELS = [
   {n:'Não clínico', c:'var(--slate)'}
 ];
 const KEYS = ['Utente', 'Queixa', 'Início', 'Sinais de alarme'];
-const HELLO = 'Olá, está a falar com a assistente virtual da linha de saúde. Diga-me, por palavras suas, o que se passa.';
+const HELLO = 'Linha de saúde, olá. Sou o assistente virtual. Qual é o motivo da chamada?';
 
 const SCEN = [
   {name:'Dor no peito', steps:[
     {s:'ai', t:HELLO},
     {s:'u', t:'É o meu pai, tem 67 anos. Está com uma dor muito forte no peito há uns vinte minutos.', f:{'Utente':'Homem, 67 anos', 'Queixa':'Dor no peito intensa', 'Início':'Há 20 minutos'}},
-    {s:'ai', t:'Obrigada. A dor espalha-se para o braço, o pescoço ou as costas? Ele tem falta de ar ou está a suar?'},
+    {s:'ai', t:'Obrigado. A dor espalha-se para o braço, o pescoço ou as costas? Ele tem falta de ar ou está a suar?'},
     {s:'u', t:'Diz que lhe dói o braço esquerdo e está todo suado.', f:{'Sinais de alarme':'Dor no braço esquerdo, suores'}, lvl:0},
     {s:'ai', t:'Isto pode ser grave. Vou transferir já a chamada para o 112 e um enfermeiro fica em linha consigo. Não desligue.'},
     {s:'sys', t:'Sinal de alarme detetado · transferência imediata'}
   ], route:'Transferido para o 112, com enfermeiro em linha'},
   {name:'Febre numa criança', steps:[
     {s:'ai', t:HELLO},
-    {s:'u', t:'A minha filha de 4 anos tem febre desde ontem. Agora estava com 38,5.', f:{'Utente':'Criança, 4 anos', 'Queixa':'Febre de 38,5 °C', 'Início':'Há cerca de 24 horas'}},
-    {s:'ai', t:'Ela está a beber líquidos e a fazer xixi normalmente? Tem manchas na pele, o pescoço rígido ou dificuldade em respirar?'},
-    {s:'u', t:'Bebe bem e faz xixi. Não tem manchas, só está mais cansada do que o costume.', f:{'Sinais de alarme':'Nenhum referido'}, lvl:2},
-    {s:'ai', t:'Obrigada. Vou passar a chamada a um enfermeiro, que já vai ter estas informações à frente. Aguarde só uns segundos.'},
+    {s:'u', t:'A minha filha tem febre desde ontem, 39 graus.', f:{'Queixa':'Febre de 39 °C', 'Início':'Há cerca de 24 horas'}},
+    {s:'ai', t:'Que idade tem? Tem dificuldade em respirar ou manchas na pele?'},
+    {s:'u', t:'Tem 4 anos. Não, só está muito cansada.', f:{'Utente':'Criança, 4 anos', 'Sinais de alarme':'Nenhum · muito cansada'}, lvl:2},
+    {s:'ai', t:'Obrigado. Vou passar a chamada a um enfermeiro, que já vai ter estas informações à frente. Aguarde só uns segundos.'},
     {s:'sys', t:'Resumo enviado ao enfermeiro para validação'}
-  ], route:'Enfermeiro com resumo pronto · proposta: consulta'},
+  ], route:'Enfermeiro com resumo pronto · prioridade sugerida pelo protocolo'},
   {name:'Pedido não clínico', steps:[
     {s:'ai', t:HELLO},
     {s:'u', t:'Bom dia. Só queria saber como peço a renovação da receita da minha medicação para a tensão.', f:{'Utente':'Adulto', 'Queixa':'Renovação de receita', 'Início':'—', 'Sinais de alarme':'Não aplicável'}, lvl:4},
@@ -169,17 +169,18 @@ const nf = new Intl.NumberFormat('pt-PT', {maximumFractionDigits:0});
 const nf1 = new Intl.NumberFormat('pt-PT', {maximumFractionDigits:1});
 const eurf = new Intl.NumberFormat('pt-PT', {style:'currency', currency:'EUR', notation:'compact', maximumFractionDigits:1});
 const IDS = ['calls', 'share', 'dur', 'save', 'cost'];
-const DEF = {calls:15600, share:20, dur:8, save:2, cost:18};
+const DEF = {calls:19200, share:20, dur:8, save:1, cost:8};
+const FEE = 0.60;
 const FMT = {
   calls: v => nf.format(v),
   share: v => v + '%',
   dur: v => nf1.format(v) + ' min',
   save: v => nf1.format(v) + ' min',
-  cost: v => v + ' €/h'
+  cost: v => nf1.format(v) + ' €'
 };
 const inp = Object.fromEntries(IDS.map(k => [k, $('#c-' + k)]));
 try {
-  const saved = JSON.parse(localStorage.getItem('triagemai-calc') || '{}');
+  const saved = JSON.parse(localStorage.getItem('triagemai-calc2') || '{}');
   for (const k of IDS) if (saved[k] != null) inp[k].value = saved[k];
 } catch (e) {}
 
@@ -195,14 +196,17 @@ function calc() {
   const ai = v.calls * (1 - sh) * Math.max(v.dur - v.save, 0);
   const hours = (now - ai) / 60;
   $('#r-hours').textContent = nf.format(hours);
-  $('#r-shifts').textContent = nf.format(hours / 8);
+  const yearCalls = v.calls * 365;
+  const fee = yearCalls * FEE;
+  const saved = now ? (now - ai) / now * yearCalls * v.cost : 0;
   $('#r-year').textContent = nf.format(v.calls * sh * 365);
-  $('#r-eur').textContent = eurf.format(hours * v.cost * 365);
+  $('#r-fee').textContent = eurf.format(fee);
+  $('#r-eur').textContent = eurf.format(saved - fee);
   $('#b-now').style.width = '100%';
   $('#b-ai').style.width = (now ? ai / now * 100 : 0) + '%';
   $('#t-now').textContent = nf.format(now);
   $('#t-ai').textContent = nf.format(ai);
-  try { localStorage.setItem('triagemai-calc', JSON.stringify(v)); } catch (e) {}
+  try { localStorage.setItem('triagemai-calc2', JSON.stringify(v)); } catch (e) {}
 }
 $('#calc').addEventListener('input', calc);
 $('#c-reset').addEventListener('click', () => { for (const k of IDS) inp[k].value = DEF[k]; calc(); });
@@ -232,30 +236,49 @@ sector(0);
 
 /* ---------- roadmap ---------- */
 const ROAD = [
-  {t:'2027', h:'Protótipo e piloto', now:true, i:['Testes com casos simulados', 'Protótipo validado até junho', 'Piloto no setor privado até ao fim do ano']},
-  {t:'2028', h:'Certificação e SNS 24', i:['Certificação até agosto', 'Novo concurso do SNS 24, em parceria com um operador']},
-  {t:'2029 – 2030', h:'Escala', i:['20% das chamadas do SNS 24 resolvidas sem enfermeiro (2029)', 'Outras linhas de saúde e países de língua portuguesa', '30% da faturação fora do SNS 24 (2030)']},
-  {t:'Depois de 2030', h:'Novos setores', i:['Consulta de stock e apoio ao cliente', 'Referência na triagem em saúde pública até 2032']}
+  {t:'Hoje', h:'Conceito validado', now:true, i:['Problema validado com dados públicos', 'TPM, proposta de valor e análise estratégica', 'Modelo de negócio e plano financeiro']},
+  {t:'Junho de 2027', h:'Primeiro protótipo', i:['Testado com casos simulados', 'Validado por enfermeiros']},
+  {t:'Fim de 2027', h:'Piloto numa seguradora', i:['Provar a segurança e gerar resultados', 'Primeira receita, cerca de 47 mil €']},
+  {t:'2028', h:'Certificação e clientes privados', i:['Dispositivo médico com marcação CE e cumprimento do AI Act (agosto)', 'Primeiros clientes privados e eventos de saúde digital']},
+  {t:'2029', h:'Entrada no SNS 24', i:['Concurso público, em parceria com o operador', 'Primeiro ano com lucro', 'Objetivo: 20% das chamadas resolvidas sem enfermeiro']},
+  {t:'2030 e depois', h:'Expansão', i:['Outras linhas de saúde e países de língua portuguesa', '30% da faturação fora do SNS 24', 'Novos setores, como stock e apoio ao cliente']}
 ];
 $('#road').innerHTML = ROAD.map(r => `<li${r.now ? ' class="now"' : ''}><time>${r.t}</time><h3>${r.h}</h3><ul>${r.i.map(x => `<li>${x}</li>`).join('')}</ul></li>`).join('');
 
+/* ---------- investidores ---------- */
+const FIN = [
+  {y:2027, v:47, g:183, r:-136, cl:1, co:4},
+  {y:2028, v:128, g:356, r:-228, cl:3, co:7},
+  {y:2029, v:690, g:576, r:114, cl:5, co:11},
+  {y:2030, v:1161, g:802, r:359, cl:7, co:14},
+  {y:2031, v:1429, g:974, r:455, cl:9, co:16}
+];
+const kf = n => nf.format(n) + ' k€';
+const max = Math.max(...FIN.flatMap(f => [f.v, f.g]));
+$('#chart').innerHTML = FIN.map(f => `<div class="yr"><em class="${f.r < 0 ? 'neg' : 'pos'}">${f.r > 0 ? '+' : '−'}${kf(Math.abs(f.r))}</em><div class="pair" style="height:78%"><i style="height:${f.v / max * 100}%" title="Vendas ${kf(f.v)}"></i><i class="c" style="height:${f.g / max * 100}%" title="Gastos ${kf(f.g)}"></i></div></div>`).join('');
+$('#years').innerHTML = FIN.map(f => `<div><b>${f.y}</b>${f.cl} ${f.cl === 1 ? 'cliente' : 'clientes'} · ${f.co} pessoas</div>`).join('');
+const FUND = [['Ronda seed', 250], ['Business angels', 150], ['Empréstimo', 100], ['Apoio', 50], ['Sócios', 30]];
+$('#fund').innerHTML = FUND.map(([n, k]) => `<li><span>${n}</span><em>${nf.format(k)} mil €</em><i style="width:${k / 250 * 100}%"></i></li>`).join('');
+
 /* ---------- equipa ---------- */
 const TEAM = ['Diogo Dias', 'João Gonçalves', 'Ricardo Faustino', 'Guilherme Monteiro', 'Guilherme Pereira', 'João Janeiro'];
-const COLS = ['var(--co)', '#0e1a55', 'var(--orange)', 'var(--green)', 'var(--red)', 'var(--slate)'];
+const COLS = ['var(--co)', 'var(--navy)', '#2a9d8f', '#14564f', '#3e6a7a', '#0b9e8e'];
 $('#team').innerHTML = TEAM.map((n, i) => {
   const ini = n.split(' ').map(p => p[0]).join('');
-  return `<li><span class="av" style="--c:${COLS[i]}" aria-hidden="true">${ini}</span><b>${n}<span>Cofundador</span></b></li>`;
+  return `<li><span class="av" style="--c:${COLS[i]}" aria-hidden="true">${ini}</span><b>${n}<span>Eng. Eletrónica Industrial e Computadores</span></b></li>`;
 }).join('');
 
 /* ---------- FAQ ---------- */
 const FAQ = [
-  ['A IA substitui os enfermeiros?', 'Não. O TriagemAI trata da primeira parte da chamada: atende, recolhe os dados e propõe uma classificação. O enfermeiro está sempre no circuito e tem a última palavra em cada caso clínico. O objetivo é libertá-lo para os casos que precisam dele.'],
+  ['A IA substitui os enfermeiros?', 'Não. O TriagemAI trata da primeira parte da chamada: atende, recolhe os dados e sugere uma prioridade segundo o protocolo. A classificação final é sempre feita pelo enfermeiro. O objetivo é libertá-lo para os casos que precisam dele.'],
+  ['Em que é diferente da IA que o SNS 24 já usa?', 'A IA atual do SNS 24 só cobre sintomas respiratórios. O TriagemAI faz a triagem de todas as chamadas, incluindo os pedidos não clínicos que hoje ocupam enfermeiros, e entra como parceiro do operador atual, não como rival.'],
   ['E se a IA se enganar num caso grave?', 'Perante sinais de alarme, a IA não continua o questionário: encaminha de imediato. Em caso de dúvida, sobe o nível de urgência em vez de o baixar. A triagem é controlada pelo operador, o que reduz o risco clínico.'],
   ['O que acontece aos dados de quem liga?', 'Os dados são tratados de acordo com as leis de proteção de dados, com acesso restrito e acordos de confidencialidade. Quando as chamadas ajudam a melhorar o sistema, cada nova versão só é usada depois de validada por profissionais de saúde.'],
   ['Funciona com pessoas idosas?', 'Sim, e é aí que faz mais diferença: não há menus nem teclas, basta falar normalmente. O sistema foi pensado para o português de Portugal.'],
   ['Como se liga à central do SNS 24?', 'O sistema liga-se à central telefónica existente, em parceria com o operador do centro de contacto. Não é preciso mudar o número nem a forma como os utentes ligam.'],
   ['Serve para outras linhas além do SNS 24?', 'Sim. A IA está separada da base de conhecimento, por isso basta trocar a base e as regras para servir seguradoras, hospitais privados, clínicas veterinárias ou até outros setores.'],
-  ['Quando está disponível?', 'O protótipo deve estar validado até junho de 2027, com um piloto no setor privado até ao fim desse ano. A entrada no SNS 24 está prevista depois da certificação, em 2028.']
+  ['Quanto custa?', '0,60 € por chamada triada. Os clientes privados pagam ainda uma licença anual de 20 mil €, com os seus próprios protocolos, e todos pagam uma implementação única entre 15 e 120 mil €, consoante a integração com a central telefónica.'],
+  ['Quando está disponível?', 'O primeiro protótipo está previsto para junho de 2027, com um piloto numa seguradora de saúde até ao fim desse ano. A certificação deve chegar em agosto de 2028 e a entrada no SNS 24 em 2029, através do concurso público.']
 ];
 $('#faqs').innerHTML = FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
 

@@ -8,7 +8,7 @@
 <meta property="og:title" content="TriagemAI — A linha da frente da triagem inteligente">
 <meta property="og:description" content="Assistente de voz com IA que faz a triagem inicial das chamadas do SNS 24: menos espera para os utentes, mais tempo para os casos urgentes.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="#0e293c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +20,15 @@
 <header class="nav" id="nav">
   <div class="wrap navin">
     <a class="logo" href="#topo" aria-label="TriagemAI, início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 17h5l2.5-6 4 12 3-9 1.8 3H27" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 2h20a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H15l-8 7v-7.4A8 8 0 0 1 2 24V10a8 8 0 0 1 8-8z" fill="#0d7b73"/><g stroke-linecap="round" stroke-width="3"><path d="M9 14v6M14.5 11v12M25.5 11v12M31 14v6" stroke="#fff"/><path d="M20 8v18M16.5 17h7" stroke="#5de9d3"/></g></svg>
       <span>Triagem<b>AI</b></span>
     </a>
     <nav class="links" id="links" aria-label="Secções">
       <a href="#como">Como funciona</a>
       <a href="#impacto">Impacto</a>
-      <a href="#seguranca">Segurança</a>
-      <a href="#plataforma">Plataforma</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#precos">Preços</a>
+            <a href="#plataforma">Plataforma</a>
+      <a href="#investidores">Investidores</a>
       <a href="#equipa">Equipa</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -45,7 +45,7 @@
     <div class="herotext">
       <p class="tag">Assistente de voz com IA para linhas de saúde</p>
       <h1>A linha da frente da triagem inteligente</h1>
-      <p class="lead">O TriagemAI atende as chamadas do SNS 24 antes do operador. Recolhe os sintomas, classifica a urgência segundo os protocolos clínicos, resolve os pedidos não clínicos e passa os restantes casos ao enfermeiro com um resumo pronto.</p>
+      <p class="lead">Uma IA que atende o SNS 24 antes do enfermeiro. Recolhe os sintomas, classifica a urgência segundo o protocolo, resolve sozinha os pedidos não clínicos e entrega ao enfermeiro um resumo pronto. A decisão clínica continua sempre humana.</p>
       <div class="ctas">
         <a class="btn light" href="#contacto">Aderir ao piloto 2027</a>
         <a class="btn ghost" href="#como">Ver como funciona</a>
@@ -78,7 +78,7 @@
         </aside>
       </div>
       <div class="cfoot">
-        <span>Cenário fictício para demonstração. Em caso de emergência ligue 112.</span>
+        <span>Exemplo ilustrativo. A classificação final é sempre feita pelo enfermeiro. Em emergência ligue 112.</span>
         <button class="replay" id="replay" type="button">Repetir</button>
       </div>
     </div>
@@ -88,19 +88,19 @@
 <!-- PROBLEMA -->
 <section class="band" id="problema">
   <div class="wrap">
-    <h2 class="big">Há mais chamadas do que operadores para as atender rapidamente.</h2>
+    <h2 class="big">O SNS 24 não consegue atender a procura que tem.</h2>
     <div class="stats">
-      <div><b>5,7 M</b><span>chamadas para o SNS 24 em 2025</span></div>
-      <div><b>15.616</b><span>chamadas por dia, em média</span></div>
-      <div><b>3.200</b><span>operadores para dar resposta</span></div>
-      <div><b>+58,9%</b><span>de procura num só ano</span></div>
+      <div><b>7 M+</b><span>chamadas em 2026. Eram 5,7 milhões em 2025: a procura cresceu 58,9% num ano.</span></div>
+      <div><b>~13 min</b><span>de espera média em agosto de 2025, para um objetivo contratual de 30 segundos.</span></div>
+      <div><b>+50%</b><span>no custo do contrato, de 51 para 76,6 milhões de euros. O Estado prevê 383 M€ até 2032.</span></div>
+      <div><b>85%</b><span>dos 3.700 profissionais da linha são enfermeiros, que perdem tempo a recolher dados básicos.</span></div>
     </div>
     <div class="pains">
       <div><h3>Esperas longas nos picos</h3><p>No inverno e nas épocas de gripe a fila cresce. Quem liga com um caso grave espera atrás de quem só quer uma informação.</p></div>
       <div><h3>Operadores ocupados com pedidos não clínicos</h3><p>Horários, receitas, dúvidas administrativas. Tempo de profissionais de saúde gasto em perguntas que não precisam deles.</p></div>
       <div><h3>Custos a subir, enfermeiros a faltar</h3><p>Atender mais chamadas hoje significa contratar mais pessoas, num setor onde já há falta de profissionais.</p></div>
     </div>
-    <p class="src">Números de 2025 sobre o SNS 24, recolhidos pela equipa no estudo de mercado.</p>
+    <p class="src">Fontes: ECO (set. 2026), Observador (out. 2025), RTP (jul. 2026), Pplware.</p>
   </div>
 </section>
 
@@ -185,39 +185,64 @@
     <div class="calc">
       <form class="ctrls" id="calc" onsubmit="return false">
         <label for="c-calls">Chamadas por dia <output id="o-calls"></output></label>
-        <input type="range" id="c-calls" min="500" max="30000" step="100" value="15600">
+        <input type="range" id="c-calls" min="500" max="30000" step="100" value="19200">
         <label for="c-share">Chamadas resolvidas sem enfermeiro <output id="o-share"></output></label>
         <input type="range" id="c-share" min="0" max="50" step="1" value="20">
         <label for="c-dur">Duração média de uma chamada com operador <output id="o-dur"></output></label>
         <input type="range" id="c-dur" min="3" max="20" step="0.5" value="8">
         <label for="c-save">Minutos poupados na recolha de dados, por chamada encaminhada <output id="o-save"></output></label>
-        <input type="range" id="c-save" min="0" max="5" step="0.5" value="2">
-        <label for="c-cost">Custo por hora de operador <output id="o-cost"></output></label>
-        <input type="range" id="c-cost" min="8" max="40" step="1" value="18">
+        <input type="range" id="c-save" min="0" max="5" step="0.5" value="1">
+        <label for="c-cost">Custo atual de cada chamada <output id="o-cost"></output></label>
+        <input type="range" id="c-cost" min="2" max="15" step="0.5" value="8">
         <button type="button" class="reset" id="c-reset">Repor valores de exemplo</button>
       </form>
       <div class="res">
         <div class="kpis">
           <div><b id="r-hours">0</b><span>horas de operador libertadas por dia</span></div>
-          <div><b id="r-shifts">0</b><span>turnos de 8 horas por dia</span></div>
           <div><b id="r-year">0</b><span>chamadas por ano resolvidas sem enfermeiro</span></div>
-          <div><b id="r-eur">0</b><span>poupança estimada por ano</span></div>
+          <div><b id="r-fee">0</b><span>custo do TriagemAI por ano, a 0,60 € por chamada</span></div>
+          <div><b id="r-eur">0</b><span>poupança líquida estimada por ano</span></div>
         </div>
         <div class="bars">
           <p>Minutos de operador por dia</p>
           <div class="bar"><span>Hoje</span><div><i id="b-now"></i></div><em id="t-now"></em></div>
           <div class="bar on"><span>Com TriagemAI</span><div><i id="b-ai"></i></div><em id="t-ai"></em></div>
         </div>
-        <p class="note">As 15.600 chamadas por dia vêm dos dados do SNS 24 em 2025 e os 20% são o objetivo da equipa para 2029. Duração, minutos poupados e custo por hora são valores de exemplo, não dados oficiais.</p>
+        <p class="note">Valores de partida: cerca de 7 milhões de chamadas por ano (≈ 19.200 por dia), um custo de cerca de 8 € por chamada (≈ 55 M€ por ano) e o objetivo de 20% das chamadas resolvidas sem enfermeiro em 2029. A duração e os minutos poupados são valores de exemplo. Cálculo simplificado: o custo de cada chamada é tratado como proporcional ao tempo de operador.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- COMPARAÇÃO -->
-<section class="band" id="comparar">
+<!-- PREÇOS -->
+<section class="band" id="precos">
   <div class="wrap">
-    <h2>Porque não apenas mais operadores, ou um menu de teclas?</h2>
+    <h2>Paga pelo que é triado, não por mais pessoas</h2>
+    <p class="intro">Três componentes simples, iguais para o setor público e para o privado.</p>
+    <div class="prices">
+      <div class="price main"><b>0,60 €</b><h3>por chamada triada</h3><p>Hoje cada chamada do SNS 24 custa cerca de 8 € (estimativa: cerca de 55 M€ por ano para 7 milhões de chamadas).</p></div>
+      <div class="price"><b>20 mil €</b><h3>licença anual</h3><p>Por cliente privado, como seguradoras e hospitais, com os seus próprios protocolos e a sua marca.</p></div>
+      <div class="price"><b>15–120 mil €</b><h3>implementação</h3><p>Paga uma única vez, para integrar o sistema na central telefónica do cliente.</p></div>
+    </div>
+    <div class="pfoot">
+      <p><b>Exemplo para um cliente privado:</b> licença mais 20.000 chamadas triadas dá cerca de 32 mil € por ano.</p>
+      <p><b>No SNS 24:</b> cerca de 0,5 a 1 M€ por ano, consoante o volume triado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section class="band zone" id="comparar">
+  <div class="wrap">
+    <h2>Quatro vantagens difíceis de copiar</h2>
+    <div class="adv">
+      <div><h3>Triagem completa</h3><p>Todas as chamadas, incluindo as não clínicas. A IA atual do SNS 24 só cobre sintomas respiratórios.</p></div>
+      <div><h3>Plataforma adaptável</h3><p>Trocamos a base de conhecimento e servimos seguradoras, hospitais ou outras linhas, sem criar uma IA nova.</p></div>
+      <div><h3>Português de Portugal</h3><p>Reconhecimento de voz afinado para os sotaques e as expressões portuguesas.</p></div>
+      <div><h3>Enfermeiro no circuito</h3><p>A IA prepara o caso e o profissional decide: menos risco clínico e mais aceitação.</p></div>
+    </div>
+    <p class="punch"><b>Nenhuma alternativa junta as quatro coisas:</b> atendimento por voz, português de Portugal, todas as chamadas e o enfermeiro no circuito.</p>
+    <h3 class="sub">E porque não apenas mais operadores, ou um menu de teclas?</h3>
     <div class="scroll tbl">
       <table>
         <thead><tr><th></th><th>Mais operadores</th><th>Menu de teclas</th><th class="hl">TriagemAI</th></tr></thead>
@@ -228,7 +253,7 @@
 </section>
 
 <!-- SEGURANÇA -->
-<section class="band zone" id="seguranca">
+<section class="band" id="seguranca">
   <div class="wrap safe">
     <div>
       <h2>Na saúde, um erro de triagem pode pôr vidas em risco. Por isso o enfermeiro tem sempre a última palavra.</h2>
@@ -240,13 +265,13 @@
       <div><h3>Protocolos validados</h3><p>Os protocolos de triagem são transformados em regras e validados por um enfermeiro consultor.</p></div>
       <div><h3>Proteção de dados</h3><p>Acesso aos dados do utente apenas dentro das leis de proteção de dados, com acesso restrito e acordos de confidencialidade.</p></div>
       <div><h3>Melhoria contínua supervisionada</h3><p>As chamadas ajudam a treinar versões futuras, que só entram em produção depois de validadas por profissionais de saúde.</p></div>
-      <div><h3>Certificação</h3><p>Certificação prevista até agosto de 2028, antes da entrada no SNS 24.</p></div>
+      <div><h3>Certificação</h3><p>Certificação como dispositivo médico (marcação CE) e cumprimento do AI Act europeu, previstos até agosto de 2028.</p></div>
     </div>
   </div>
 </section>
 
 <!-- PLATAFORMA -->
-<section class="band" id="plataforma">
+<section class="band zone" id="plataforma">
   <div class="wrap">
     <h2>Uma IA, muitas linhas: troca-se a base de conhecimento, não a IA</h2>
     <p class="intro">A inteligência da IA está separada da base de conhecimento. Para servir outra linha basta trocar a base e as regras, sem desenvolver uma IA nova.</p>
@@ -275,14 +300,41 @@
 <!-- ROADMAP -->
 <section class="band ink" id="roadmap">
   <div class="wrap">
-    <h2>O caminho até ao SNS 24, e para lá dele</h2>
+    <h2>Do papel ao SNS 24 em três anos</h2>
     <ol class="road" id="road"></ol>
-    <p class="intro small">Estratégia de diferenciação: entrar com um serviço seguro e competente cria confiança no mercado e torna mais difícil à concorrência futura retirar clientes.</p>
+    <p class="intro small">Estratégia de diferenciação: começar por um piloto privado para provar a segurança e gerar resultados, e entrar no SNS 24 como parceiro do operador atual, não como rival.</p>
+  </div>
+</section>
+
+<!-- INVESTIDORES -->
+<section class="band" id="investidores">
+  <div class="wrap">
+    <h2>Lucro a partir de 2029, com a entrada no SNS 24</h2>
+    <p class="intro">Previsões do plano financeiro a cinco anos. Procuramos investidores para a fase de protótipo, piloto e certificação.</p>
+    <div class="fin">
+      <div>
+        <div class="chart" id="chart" role="img" aria-label="Vendas e gastos por ano, de 2027 a 2031"></div>
+        <div class="years" id="years"></div>
+        <div class="legend"><span>Vendas</span><span class="c">Gastos totais</span><span class="t">Valor no topo: resultado líquido</span></div>
+      </div>
+      <div>
+        <div class="finkpi">
+          <div><span>Valor atual líquido (VAL)</span><b>≈ 550 mil €</b></div>
+          <div><span>Taxa interna de rentabilidade</span><b>≈ 45%</b></div>
+          <div><span>Payback</span><b>≈ 3,5 anos</b></div>
+        </div>
+        <div class="fund">
+          <h3>Financiamento previsto: 580 mil €</h3>
+          <ul id="fund"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="src">Fonte: plano financeiro da equipa (modelo IAPMEI), com taxa de atualização de 12,4%. São previsões, não resultados.</p>
   </div>
 </section>
 
 <!-- MISSÃO -->
-<section class="band" id="sobre">
+<section class="band zone" id="sobre">
   <div class="wrap mvv">
     <div class="mission">
       <h2>Garantir que cada pessoa que liga para uma linha de saúde é atendida de imediato e encaminhada para o cuidado certo.</h2>
@@ -298,16 +350,20 @@
 </section>
 
 <!-- EQUIPA -->
-<section class="band zone" id="equipa">
+<section class="band" id="equipa">
   <div class="wrap">
-    <h2>A equipa</h2>
-    <p class="intro">Engenheiros de Eletrónica Industrial e Computadores, com especialização em Eletrónica de Potência e Energia, Instrumentação e Microssistemas, Controlo, Automação e Robótica, e Sistemas Embebidos. Para a parte clínica, legal e de operação contamos com um enfermeiro consultor, consultoria legal e o operador do centro de contacto.</p>
+    <h2>Seis engenheiros e os parceiros certos</h2>
+    <p class="intro">A nossa formação em Engenharia Eletrónica Industrial e Computadores, com especialização em Eletrónica de Potência e Energia, Instrumentação e Microssistemas, Controlo, Automação e Robótica, e Sistemas Embebidos. Para a parte clínica contamos com um enfermeiro consultor e, para a implementação, com o operador do centro de contacto como parceiro.</p>
     <ul class="team" id="team"></ul>
+    <div class="hire">
+      <p><b>A contratar:</b> enfermeiro responsável clínico, engenheiros de IA, suporte técnico 24/7 e comercial.</p>
+      <p><b>Consultores:</b> apoio jurídico e regulatório para a proteção de dados e a certificação.</p>
+    </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="band" id="faq">
+<section class="band zone" id="faq">
   <div class="wrap faqwrap">
     <h2>Perguntas frequentes</h2>
     <div class="faqs" id="faqs"></div>
@@ -318,8 +374,8 @@
 <section class="band cta" id="contacto">
   <div class="wrap ctagrid">
     <div>
-      <h2>Vamos pôr a sua linha a atender no primeiro toque</h2>
-      <p>Estamos a formar o programa piloto de 2027 com seguradoras e hospitais privados, e a preparar a entrada no SNS 24 em parceria com o operador do centro de contacto. Fale connosco.</p>
+      <h2>Na linha da frente, para que ninguém fique em linha de espera.</h2>
+      <p>Estamos a preparar o piloto de 2027 com uma seguradora de saúde, os primeiros clientes privados em 2028 e a entrada no SNS 24 em parceria com o operador do centro de contacto. Fale connosco, seja cliente, parceiro ou investidor.</p>
       <ul class="ticks">
         <li>Demonstração com cenários da sua linha</li>
         <li>Protocolos e marca próprios de cada cliente</li>
@@ -343,6 +399,7 @@
         <option>Hospital ou clínica privada</option>
         <option>Clínica veterinária</option>
         <option>Outro setor</option>
+        <option>Investidor</option>
       </select>
       <label for="f-msg">Mensagem</label>
       <textarea id="f-msg" name="mensagem" rows="4" placeholder="Quantas chamadas recebe por dia? O que gostaria de testar?"></textarea>
@@ -357,11 +414,11 @@
 <footer class="foot band">
   <div class="wrap footin">
     <a class="logo" href="#topo" aria-label="TriagemAI, início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 17h5l2.5-6 4 12 3-9 1.8 3H27" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 2h20a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H15l-8 7v-7.4A8 8 0 0 1 2 24V10a8 8 0 0 1 8-8z" fill="#0d7b73"/><g stroke-linecap="round" stroke-width="3"><path d="M9 14v6M14.5 11v12M25.5 11v12M31 14v6" stroke="#fff"/><path d="M20 8v18M16.5 17h7" stroke="#5de9d3"/></g></svg>
       <span>Triagem<b>AI</b></span>
     </a>
     <p>A linha da frente da triagem inteligente.</p>
-    <p class="fine">O TriagemAI é um conceito de produto desenvolvido no âmbito da unidade curricular de Empreendedorismo. Não tem qualquer afiliação ao SNS 24 nem à SPMS. Este site não presta aconselhamento médico: em caso de emergência ligue 112.</p>
+    <p class="fine">O TriagemAI é um conceito de produto desenvolvido na unidade curricular de Formação Empresarial e Empreendedorismo da Universidade do Minho. Não tem qualquer afiliação ao SNS 24 nem à SPMS. Este site não presta aconselhamento médico: em caso de emergência ligue 112.</p>
     <p class="fine">© <span id="yr">2026</span> TriagemAI</p>
   </div>
 </footer>
